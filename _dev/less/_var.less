@@ -1,39 +1,49 @@
-@color-adm: #464d5d;
-@color-adm2: #b88d74;
-@color-adm3: #b26f65;
-@bgcolor: #f4ede5;
-@fontcolor: #25262c;
-@white: #fff;
-@info: #5cacf0;
+// Charte graphique Manu Lasnier : une palette tirée du bleu du logo,
+// beaucoup de blanc, le bleu en accent.
+@bleu-ml: #135286;
+@bleu-profond: #0f3d63;
+@bleu-lumiere: #1c619d;
+@bleu-pale: #e7eef5;
+@encre: #1d1d1b;
+@gris: #6b7280;
+@ligne: #e5e7eb;
+@fond-alt: #f5f7fa;
+@fond: #fff;
+
 @success: #4da652;
 @warning: #f58e28;
 @alert: #c31616;
 
-@font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+// Figtree, hébergée dans dist/fonts/ : la CSP du composant interdit toute
+// ressource externe, et l'auto-hébergement évite d'appeler Google.
+@font: Figtree, "Helvetica Neue", Arial, sans-serif;
 
-@color: @color-adm;
-@color2: @color-adm2;
-@color-hover: @color-adm3;
-@bg: @bgcolor;
-@surface: @white;
-@surface2: darken(@bgcolor, 4%);
-@border: darken(@bgcolor, 10%);
-@text: @fontcolor;
-@text-soft: lighten(@fontcolor, 30%);
-@c-info: @info;
+@color: @bleu-ml;
+@color2: @bleu-lumiere;
+@color-hover: @bleu-profond;
+@focus: @bleu-lumiere;
+@bg: @fond-alt;
+@surface: @fond;
+// Le gris de la charte ne passe pas le contraste sur bleu-pale : les zones qui
+// portent du texte secondaire restent sur fond-alt.
+@surface2: @fond-alt;
+@border: @ligne;
+@text: @encre;
+@text-soft: @gris;
+@c-info: @bleu-lumiere;
 @c-success: @success;
 @c-warning: @warning;
 @c-alert: @alert;
 
 @radius: 6px;
-@radius-lg: 10px;
+@radius-lg: 12px;
 @gap: 12px;
-@shadow: 0 1px 3px fade(@fontcolor, 12%);
-@shadow-lg: 0 8px 28px fade(@fontcolor, 22%);
+@shadow: 0 1px 3px fade(@encre, 10%);
+@shadow-lg: 0 8px 28px fade(@encre, 18%);
 
-@voile-dialogue: fade(@fontcolor, 45%);
-@voile-depot: fade(@white, 92%);
-@halo-focus: fade(@color-adm, 18%);
+@voile-dialogue: fade(@bleu-profond, 45%);
+@voile-depot: fade(@fond, 92%);
+@halo-focus: fade(@bleu-lumiere, 25%);
 
 @fz-base: 14px;
 @fz-small: 12px;

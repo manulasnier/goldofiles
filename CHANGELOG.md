@@ -8,6 +8,15 @@ versionnement suit [SemVer](https://semver.org/lang/fr/).
 La version courante fait autorité dans `src/Version.php` — c'est la source
 unique, aucun numéro n'est recopié ailleurs.
 
+## [Non publié]
+
+### Modifié
+
+- L'interface reprend la charte graphique de Manu Lasnier : bleus du logo,
+  fonds clairs, encre et gris pour le texte, focus clavier en bleu-lumière.
+- Le texte passe en Figtree 400 et 600, hébergée dans `dist/fonts/` depuis
+  Fontsource (SIL Open Font License 1.1), sans appel à Google Fonts.
+
 ## [1.0.0] — 2026-12-02
 
 Première version publique, sous licence GPL-3.0-or-later.

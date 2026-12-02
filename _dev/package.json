@@ -9,10 +9,12 @@
         "build:css": "lessc --clean-css=\"--s1 --advanced\" less/goldofiles.less ../dist/css/goldofiles.css",
         "build:js": "esbuild js/goldofiles.js --minify --target=es2020 --outfile=../dist/js/goldofiles.js",
         "build:icones": "php ../_tools/build-icones.php",
+        "build:polices": "cp node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2 ../dist/fonts/figtree-400.woff2 && cp node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2 ../dist/fonts/figtree-600.woff2 && cp node_modules/@fontsource/figtree/LICENSE ../dist/fonts/LICENSE-figtree.txt",
         "paquet": "npm run build && php ../_tools/build-paquet.php",
         "watch": "nodemon --watch less --watch js --ext less,js --exec \"npm run build\""
     },
     "devDependencies": {
+        "@fontsource/figtree": "5.3.0",
         "@tabler/icons-webfont": "3.55.0",
         "esbuild": "^0.25.0",
         "less": "^4.9.0",

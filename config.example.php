@@ -142,8 +142,8 @@ return [
     // Le titre est affiché dans l'onglet, en tête du fil d'Ariane et à la
     // racine de l'arborescence.
     //
-    // L'apparence n'est pas configurable : la charte graphique est définie
-    // dans _dev/less/_var.less. La modifier passe par le
+    // L'apparence n'est pas configurable : la charte graphique et la police
+    // Figtree sont définies dans _dev/less/. La modifier passe par le
     // LESS et une recompilation, pas par ce fichier.
     'ui' => [
         'lang' => 'fr',

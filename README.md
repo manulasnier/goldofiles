@@ -11,7 +11,7 @@ insertion dans CKEditor.
 - Aucune dépendance PHP, aucune dépendance JavaScript
 - Interface en français, vues grille et liste, responsive
 - Installation par copie de dossier — pas de Composer requis côté projet
-- Archive de distribution de 100 Ko, 58 fichiers
+- Archive de distribution de 125 Ko, 61 fichiers
 
 ## Sommaire
 
@@ -22,7 +22,7 @@ insertion dans CKEditor.
 | [Configuration](#configuration) | Ce qui mérite une décision |
 | [Confinement par type](#confinement-par-type) | `images/` et `documents/` |
 | [Sécurité](#sécurité) | Ce qui est refusé, et pourquoi |
-| [Apparence](#apparence) | Charte graphique, non configurable |
+| [Apparence](#apparence) | Charte et police Figtree, non configurables |
 | [Interface](#interface) | Vues, dépôt, responsive |
 | [Retour à l'utilisateur](#retour-à-lutilisateur) | L'enveloppe `feedback` |
 | [Vignettes](#vignettes) | Génération, cache, purge |
@@ -209,27 +209,33 @@ qu'avec une raison explicite).
 
 ## Apparence
 
-La charte graphique est définie dans `_dev/less/_var.less` :
+L'interface suit la charte graphique de Manu Lasnier, définie dans
+`_dev/less/_var.less` : une palette tirée du bleu du logo, beaucoup de blanc,
+le bleu en accent.
 
 | Variable | Valeur | Rôle |
 |---|---|---|
-| `@color-adm` | `#464d5d` | couleur principale |
-| `@color-adm2` | `#b88d74` | couleur claire |
-| `@color-adm3` | `#b26f65` | survol |
-| `@bgcolor` | `#f4ede5` | fond de l'espace de travail |
-| `@fontcolor` | `#25262c` | texte |
-| `@info` `@success` `@warning` `@alert` | | couleurs d'état |
+| `@bleu-ml` | `#135286` | couleur principale, boutons, dossiers |
+| `@bleu-profond` | `#0f3d63` | survol |
+| `@bleu-lumiere` | `#1c619d` | focus clavier, messages d'information |
+| `@encre` | `#1d1d1b` | texte |
+| `@gris` | `#6b7280` | texte secondaire, pictos |
+| `@ligne` | `#e5e7eb` | bordures |
+| `@fond-alt` | `#f5f7fa` | fond de l'espace de travail et du panneau latéral |
+| `@fond` | `#fff` | barres, cartes, dialogues |
 
-Les fonds intermédiaires — panneau latéral, bordures — sont **dérivés** de
-`@bgcolor` par `darken()`, pour qu'un changement de fond emmène toute la
-famille avec lui plutôt que de laisser des teintes orphelines.
+Le `@bleu-pale` de la charte n'est pas utilisé : le gris n'y atteint pas le
+contraste minimal, et le panneau latéral porte du texte gris.
 
-Ce n'est pas configurable par projet : la charte est la même partout. Elle se
-modifie dans le LESS, suivi d'une recompilation.
+Ce n'est pas configurable par projet : l'apparence se modifie dans le LESS,
+suivi d'une recompilation.
 
-La typographie est une pile système. Le composant s'affiche dans sa propre
-iframe et sa politique de sécurité interdit les ressources externes : il ne
-peut donc pas charger la police du back-office, qui vient de Google Fonts.
+Le texte est en Figtree, en 400 et 600. La police est hébergée dans
+`dist/fonts/` (sous-ensemble latin, environ 23 Ko), et non chargée depuis
+Google Fonts : la politique de sécurité du composant interdit les ressources
+externes, et l'auto-hébergement évite de transmettre l'adresse des visiteurs à
+un tiers. Les fichiers viennent du paquet npm `@fontsource/figtree`, sous
+licence SIL Open Font License 1.1 ; `npm run build:polices` les recopie.
 
 ## Interface
 
@@ -389,7 +395,7 @@ notice de licence dans `dist/fonts/`.
 php _tools/build-paquet.php
 ```
 
-Produit `_build/goldofiles-<version>.zip` (~100 Ko, 58 fichiers), qui ne contient que ce
+Produit `_build/goldofiles-<version>.zip` (~125 Ko, 61 fichiers), qui ne contient que ce
 qui sert à faire tourner le composant : `src/`, `views/`, `dist/`, les trois
 points d'entrée, `config.example.php`, un `VERSION.txt` et les `index.php` de
 protection du listing.
@@ -462,3 +468,5 @@ ultérieure (GPL-3.0-or-later). Le texte complet est dans [LICENSE](LICENSE).
 Les icônes sont un sous-ensemble de [Tabler Icons](https://tabler.io/icons),
 de Paweł Kuna, sous licence MIT
 ([dist/fonts/LICENSE-tabler-icons.txt](dist/fonts/LICENSE-tabler-icons.txt)).
+La police Figtree est distribuée sous SIL Open Font License 1.1
+([dist/fonts/LICENSE-figtree.txt](dist/fonts/LICENSE-figtree.txt)).
