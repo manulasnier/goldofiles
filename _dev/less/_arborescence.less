@@ -1,0 +1,66 @@
+.gof-arbre {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gof-arbre .gof-arbre {
+    margin-left: 14px;
+    padding-left: 6px;
+    border-left: 1px solid @border;
+}
+
+.gof-arbre__noeud {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 5px 6px;
+    font-size: @fz-base;
+    color: @text;
+    text-align: left;
+    border-radius: @radius;
+    transition: background @duration, color @duration;
+
+    &:hover {
+        color: @color-hover;
+        background: @surface;
+    }
+
+    &[aria-current="true"] {
+        font-weight: 700;
+        color: @surface;
+        background: @color;
+    }
+}
+
+.gof-arbre__nom {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gof-arbre__bascule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    color: @text-soft;
+    transition: transform @duration;
+
+    &[aria-expanded="true"] {
+        transform: rotate(90deg);
+    }
+}
+
+.gof-aside__titre {
+    margin: 0 0 8px;
+    font-size: @fz-small;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: @text-soft;
+}

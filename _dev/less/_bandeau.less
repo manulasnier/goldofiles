@@ -1,0 +1,110 @@
+.gof-bandeaux {
+    position: fixed;
+    top: @header-height;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(560px, calc(100% - 24px));
+    padding-top: 12px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.gof-bandeau {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    color: @surface;
+    background: @color;
+    border-radius: @radius;
+    box-shadow: @shadow-lg;
+    pointer-events: auto;
+    animation: gof-bandeau-entree .18s ease-out;
+}
+
+.gof-bandeau--success {
+    background: @c-success;
+}
+
+.gof-bandeau--info {
+    background: @c-info;
+}
+
+.gof-bandeau--warning {
+    background: @c-warning;
+}
+
+.gof-bandeau--error {
+    background: @c-alert;
+}
+
+.gof-bandeau__icone {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    font-size: @fz-base;
+}
+
+.gof-bandeau__texte {
+    flex: 1;
+    min-width: 0;
+    font-size: @fz-base;
+    overflow-wrap: anywhere;
+}
+
+.gof-bandeau__detail {
+    margin: 6px 0 0;
+    padding: 0 0 0 16px;
+    font-size: @fz-small;
+    opacity: .9;
+}
+
+.gof-bandeau__fermer {
+    flex: 0 0 auto;
+    padding: 0 2px;
+    font-size: @fz-small;
+    color: inherit;
+    opacity: .75;
+    transition: opacity @duration;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+.gof-bandeau--sortie {
+    animation: gof-bandeau-sortie .18s ease-in forwards;
+}
+
+@keyframes gof-bandeau-entree {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gof-bandeau-sortie {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gof-bandeau,
+    .gof-bandeau--sortie {
+        animation: none;
+    }
+}

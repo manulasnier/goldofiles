@@ -1,0 +1,238 @@
+.gof-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(@vignette, 1fr));
+    gap: @gap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gof-item {
+    position: relative;
+    display: flex;
+}
+
+.gof-entree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px 8px;
+    text-align: center;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: @radius-lg;
+    transition: border-color @duration, box-shadow @duration, transform @duration;
+
+    &:hover {
+        border-color: @color2;
+        box-shadow: @shadow;
+    }
+
+    &[aria-selected="true"] {
+        border-color: @color;
+        box-shadow: 0 0 0 2px @color;
+    }
+
+    &:focus-visible {
+        outline: 2px solid @color;
+        outline-offset: 2px;
+    }
+}
+
+.gof-entree__apercu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 72px;
+    overflow: hidden;
+    border-radius: @radius;
+    background: @surface2;
+}
+
+.gof-entree__image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.gof-entree__icone {
+    font-size: 30px;
+    color: @color2;
+}
+
+.gof-entree__icone--dossier {
+    color: @color;
+}
+
+.gof-entree__nom {
+    width: 100%;
+    font-size: @fz-small;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gof-entree__meta {
+    font-size: 11px;
+    color: @text-soft;
+}
+
+.gof-entree__actions {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 2;
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity @duration;
+
+    @media @{mobile} {
+        opacity: 1;
+    }
+}
+
+.gof-item:hover .gof-entree__actions,
+.gof-item:focus-within .gof-entree__actions {
+    opacity: 1;
+}
+
+.gof-entree__action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: @fz-small;
+    color: @text-soft;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: @radius;
+    transition: color @duration, border-color @duration;
+
+    &:hover {
+        color: @color-hover;
+        border-color: @color-hover;
+    }
+}
+
+.gof-liste {
+    display: table;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-collapse: collapse;
+    list-style: none;
+}
+
+.gof-app[data-vue="liste"] {
+    .gof-grille {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .gof-item {
+        width: 100%;
+    }
+
+    .gof-entree {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        text-align: left;
+        border-radius: @radius;
+    }
+
+    .gof-entree__apercu {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+}
+
+.gof-app[data-vue="liste"] .gof-entree__nom {
+    flex: 1;
+    font-size: @fz-base;
+}
+
+.gof-app[data-vue="liste"] .gof-entree__icone {
+    font-size: 18px;
+}
+
+.gof-app[data-vue="liste"] .gof-entree__actions {
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+}
+
+.gof-app[data-vue="liste"] .gof-entree__meta {
+    margin-right: 60px;
+}
+
+.gof-vide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 48px 16px;
+    color: @text-soft;
+    text-align: center;
+}
+
+.gof-vide__icone {
+    font-size: 34px;
+    color: @border;
+}
+
+.gof-section__titre {
+    margin: 18px 0 8px;
+    font-size: @fz-small;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: @text-soft;
+
+    &:first-child {
+        margin-top: 0;
+    }
+}
+
+.gof-depot {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: @fz-large;
+    font-weight: 700;
+    color: @color;
+    background: @voile-depot;
+    border: 2px dashed @color;
+    border-radius: @radius-lg;
+}
+
+.gof-selection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: @fz-small;
+    color: @text-soft;
+}
+
+.gof-selection__nom {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    color: @text;
+}

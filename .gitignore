@@ -1,0 +1,14 @@
+# Configuration locale du projet hôte. Le « / » de tête est indispensable :
+# sans lui le motif s'applique à toute profondeur et, sur un système de
+# fichiers insensible à la casse comme macOS, il attrape aussi src/Config.php —
+# qui se retrouve alors absent du dépôt sans que rien ne le signale.
+/config.php
+
+node_modules/
+.DS_Store
+
+# Les fichiers de verrou ne sont pas versionnés.
+package-lock.json
+
+# Archives de distribution produites par _tools/build-paquet.php.
+/_build/

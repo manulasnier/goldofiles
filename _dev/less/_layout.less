@@ -1,0 +1,176 @@
+.gof-app {
+    display: grid;
+    grid-template-rows: @header-height 1fr auto;
+    grid-template-columns: @aside-width 1fr;
+    grid-template-areas:
+        "entete entete"
+        "aside principal"
+        "pied pied";
+    height: 100vh;
+
+    @media @{tablet} {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "entete"
+            "principal"
+            "pied";
+    }
+}
+
+.gof-entete {
+    display: flex;
+    align-items: center;
+    gap: @gap;
+    grid-area: entete;
+    min-width: 0;
+    padding: 0 @gap;
+    background: @surface;
+    border-bottom: 1px solid @border;
+
+    @media @{mobile} {
+        gap: 8px;
+        padding: 0 8px;
+    }
+}
+
+.gof-aside {
+    grid-area: aside;
+    padding: @gap;
+    overflow-y: auto;
+    background: @surface2;
+    border-right: 1px solid @border;
+
+    @media @{tablet} {
+        display: none;
+    }
+}
+
+.gof-principal {
+    position: relative;
+    grid-area: principal;
+    padding: @gap;
+    overflow-y: auto;
+}
+
+.gof-pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: @gap;
+    grid-area: pied;
+    min-height: 48px;
+    padding: 8px @gap;
+    background: @surface;
+    border-top: 1px solid @border;
+
+    @media @{mobile} {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.gof-fil {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.gof-fil__lien {
+    padding: 4px 6px;
+    font-size: @fz-base;
+    color: @text-soft;
+    border-radius: @radius;
+    white-space: nowrap;
+    transition: color @duration, background @duration;
+
+    &:hover {
+        color: @color-hover;
+        background: @surface2;
+    }
+
+    &:last-child {
+        font-weight: 700;
+        color: @text;
+    }
+}
+
+.gof-fil__separateur {
+    font-size: @fz-small;
+    color: @border;
+}
+
+.gof-outils {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.gof-vue {
+    @media @{mobile} {
+        display: none;
+    }
+}
+
+.gof-recherche {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    @media @{mobile} {
+        display: none;
+    }
+}
+
+.gof-recherche__champ {
+    width: 180px;
+    height: 34px;
+    padding: 0 10px 0 30px;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: @radius;
+
+    @media @{tablet} {
+        width: 130px;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: @color;
+    }
+}
+
+.gof-recherche__icone {
+    position: absolute;
+    left: 10px;
+    font-size: @fz-small;
+    color: @text-soft;
+    pointer-events: none;
+}
+
+.gof-version {
+    padding: 4px 6px;
+    font-size: @fz-small;
+    color: @text-soft;
+    background: none;
+    border: 0;
+    border-radius: @radius;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+        color: @color-hover;
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid @color;
+        outline-offset: 1px;
+    }
+
+    &:disabled {
+        cursor: progress;
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "_lisez-moi": [
+        "Jeu d'icônes du composant, extrait de Tabler Icons (licence MIT).",
+        "Source unique : ce fichier alimente à la fois le sous-set woff2 et le LESS généré.",
+        "Chaque icône donne son nom Tabler, tel qu'il apparaît sur tabler.io/icons.",
+        "Ajouter une icône ici, puis relancer : php _tools/build-icones.php"
+    ],
+    "polices": {
+        "light": {
+            "source": "tabler-icons-300.ttf",
+            "css": "tabler-icons-300.css",
+            "poids": 300
+        },
+        "solid": {
+            "source": "tabler-icons-filled.ttf",
+            "css": "tabler-icons-filled.css",
+            "poids": 900
+        }
+    },
+    "icones": {
+        "dossier": { "tabler": "folder", "police": "solid" },
+        "dossier-ouvert": { "tabler": "folder-open", "police": "solid" },
+        "dossier-plus": { "tabler": "folder-plus", "police": "light" },
+        "racine": { "tabler": "home", "police": "solid" },
+
+        "chevron-droite": { "tabler": "chevron-right", "police": "light" },
+        "chevron-gauche": { "tabler": "chevron-left", "police": "light" },
+        "chevron-bas": { "tabler": "chevron-down", "police": "light" },
+        "remonter": { "tabler": "corner-left-up", "police": "light" },
+
+        "fichier": { "tabler": "file", "police": "light" },
+        "fichier-image": { "tabler": "photo", "police": "light" },
+        "fichier-pdf": { "tabler": "file-type-pdf", "police": "light" },
+        "fichier-word": { "tabler": "file-type-doc", "police": "light" },
+        "fichier-excel": { "tabler": "file-type-xls", "police": "light" },
+        "fichier-powerpoint": { "tabler": "file-type-ppt", "police": "light" },
+        "fichier-archive": { "tabler": "file-zip", "police": "light" },
+        "fichier-texte": { "tabler": "file-text", "police": "light" },
+        "fichier-csv": { "tabler": "file-type-csv", "police": "light" },
+        "fichier-audio": { "tabler": "file-music", "police": "light" },
+        "fichier-video": { "tabler": "movie", "police": "light" },
+
+        "deposer": { "tabler": "upload", "police": "light" },
+        "supprimer": { "tabler": "trash", "police": "light" },
+        "renommer": { "tabler": "pencil", "police": "light" },
+        "copier": { "tabler": "copy", "police": "light" },
+        "deplacer": { "tabler": "arrows-left-right", "police": "light" },
+        "telecharger": { "tabler": "download", "police": "light" },
+        "rechercher": { "tabler": "search", "police": "light" },
+        "fermer": { "tabler": "x", "police": "light" },
+        "valider": { "tabler": "check", "police": "light" },
+        "recharger": { "tabler": "refresh", "police": "light" },
+        "ajouter": { "tabler": "plus", "police": "light" },
+        "menu": { "tabler": "dots-vertical", "police": "light" },
+
+        "vue-liste": { "tabler": "list", "police": "light" },
+        "vue-grille": { "tabler": "layout-grid", "police": "light" },
+
+        "info": { "tabler": "info-circle", "police": "solid" },
+        "alerte": { "tabler": "alert-triangle", "police": "solid" },
+        "succes": { "tabler": "circle-check", "police": "solid" },
+        "erreur": { "tabler": "circle-x", "police": "solid" },
+        "attente": { "tabler": "loader-2", "police": "light" },
+        "apercu": { "tabler": "photo", "police": "light" }
+    }
+}

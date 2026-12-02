@@ -1,0 +1,22 @@
+{
+    "name": "goldofiles",
+    "version": "1.0.0",
+    "description": "Chaîne de compilation des assets de Goldofiles",
+    "private": true,
+    "license": "GPL-3.0-or-later",
+    "scripts": {
+        "build": "npm run build:css && npm run build:js",
+        "build:css": "lessc --clean-css=\"--s1 --advanced\" less/goldofiles.less ../dist/css/goldofiles.css",
+        "build:js": "esbuild js/goldofiles.js --minify --target=es2020 --outfile=../dist/js/goldofiles.js",
+        "build:icones": "php ../_tools/build-icones.php",
+        "paquet": "npm run build && php ../_tools/build-paquet.php",
+        "watch": "nodemon --watch less --watch js --ext less,js --exec \"npm run build\""
+    },
+    "devDependencies": {
+        "@tabler/icons-webfont": "3.55.0",
+        "esbuild": "^0.25.0",
+        "less": "^4.9.0",
+        "less-plugin-clean-css": "^1.6.0",
+        "nodemon": "^3.1.0"
+    }
+}

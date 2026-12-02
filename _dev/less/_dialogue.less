@@ -1,0 +1,98 @@
+.gof-dialogue {
+    width: min(420px, calc(100vw - 32px));
+    padding: 0;
+    color: @text;
+    background: @surface;
+    border: 0;
+    border-radius: @radius-lg;
+    box-shadow: @shadow-lg;
+
+    &::backdrop {
+        background: @voile-dialogue;
+    }
+}
+
+.gof-dialogue__forme {
+    display: flex;
+    flex-direction: column;
+    gap: @gap;
+    margin: 0;
+    padding: 18px;
+}
+
+.gof-dialogue__titre {
+    margin: 0;
+    font-size: @fz-large;
+    font-weight: 700;
+}
+
+.gof-dialogue__texte {
+    margin: 0;
+    font-size: @fz-base;
+    color: @text-soft;
+    overflow-wrap: anywhere;
+}
+
+.gof-dialogue__champ {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: @radius;
+
+    &:focus {
+        outline: none;
+        border-color: @color;
+        box-shadow: 0 0 0 2px @halo-focus;
+    }
+}
+
+.gof-dialogue__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.gof-progression {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    background: @surface2;
+}
+
+.gof-progression__barre {
+    width: 0;
+    height: 100%;
+    background: @color;
+    transition: width .2s linear;
+}
+
+.gof-chargement {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 40px;
+    color: @text-soft;
+}
+
+.gof-chargement__icone {
+    animation: gof-rotation 1s linear infinite;
+}
+
+@keyframes gof-rotation {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gof-chargement__icone {
+        animation: none;
+    }
+}
