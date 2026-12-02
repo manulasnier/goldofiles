@@ -8,7 +8,7 @@ versionnement suit [SemVer](https://semver.org/lang/fr/).
 La version courante fait autorité dans `src/Version.php` — c'est la source
 unique, aucun numéro n'est recopié ailleurs.
 
-## [Non publié]
+## [1.0.1] — 2026-12-02
 
 ### Modifié
 

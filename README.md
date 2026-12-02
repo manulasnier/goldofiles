@@ -1,6 +1,6 @@
 # Goldofiles
 
-**Version 1.0.0**
+**Version 1.0.1**
 
 Gestionnaire de fichiers pour back-office, pensé pour remplacer KCFinder :
 navigation en sous-dossiers, dépôt par bouton ou

@@ -11,7 +11,7 @@ namespace Goldofiles;
 final class Version
 {
     /** Version courante, format SemVer. */
-    public const NUMBER = '1.0.0';
+    public const NUMBER = '1.0.1';
 
     /** Nom affiché dans l'interface et les en-têtes. */
     public const NAME = 'Goldofiles';

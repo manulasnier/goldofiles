@@ -1,6 +1,6 @@
 {
     "name": "goldofiles",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Chaîne de compilation des assets de Goldofiles",
     "private": true,
     "license": "GPL-3.0-or-later",
